@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CenterWord Overlay</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "SF Pro Rounded", "Avenir Next", "Helvetica Neue", sans-serif;
+        background:
+          radial-gradient(circle at top, rgba(244, 114, 182, 0.22), transparent 48%),
+          radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.24), transparent 40%),
+          #09111f;
+      }
+
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 18px 18px 16px;
+        color: #eff6ff;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      .lede {
+        color: rgba(226, 232, 240, 0.82);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .panel {
+        margin-top: 16px;
+        padding: 14px;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.72);
+        backdrop-filter: blur(18px);
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .row + .row,
+      .control + .control {
+        margin-top: 14px;
+      }
+
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      input[type="checkbox"] {
+        inline-size: 18px;
+        block-size: 18px;
+      }
+
+      .control label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        color: rgba(226, 232, 240, 0.86);
+      }
+
+      input[type="range"] {
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 14px;
+        border: 0;
+        border-radius: 12px;
+        padding: 11px 12px;
+        background: linear-gradient(135deg, #38bdf8, #f472b6);
+        color: #08111d;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .status {
+        margin-top: 14px;
+        min-height: 38px;
+        color: rgba(226, 232, 240, 0.82);
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .meta {
+        margin-top: 8px;
+        color: rgba(148, 163, 184, 0.95);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CenterWord</h1>
+    <p class="lede">Puts one transcript token in the center of the player and keeps it synced to the video timeline.</p>
+
+    <section class="panel">
+      <div class="row">
+        <label class="toggle" for="enabled">
+          <input id="enabled" type="checkbox">
+          <span>Overlay enabled</span>
+        </label>
+      </div>
+
+      <div class="control">
+        <label for="opacity">
+          <span>Opacity</span>
+          <span id="opacity-value">50%</span>
+        </label>
+        <input id="opacity" type="range" min="0.15" max="1" step="0.05">
+      </div>
+
+      <div class="control">
+        <label for="scale">
+          <span>Size</span>
+          <span id="scale-value">100%</span>
+        </label>
+        <input id="scale" type="range" min="0.7" max="1.8" step="0.05">
+      </div>
+
+      <button id="refresh" type="button">Reload Captions On This Tab</button>
+      <div id="status" class="status">Checking current tab…</div>
+    </section>
+
+    <script src="popup.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "CenterWord Overlay",
+  "version": "0.1.0",
+  "description": "Shows YouTube transcript words in the center of the video instead of at the bottom.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "action": {
+    "default_title": "CenterWord Overlay",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
